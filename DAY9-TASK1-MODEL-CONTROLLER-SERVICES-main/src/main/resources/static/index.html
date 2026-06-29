@@ -1,0 +1,21 @@
+<!--ADD JSON IN POSTMAN ,POST IT WHILE RUNNING THIS-->
+<!--AND NOW REFRESH BROWSER-->
+<!--after posting in postman only we can get this-->
+<html>
+<head>
+    <body>
+
+       <button onclick="hero()">get heroes</button>
+       <h1 id="res"></h1>
+
+
+        <script>
+          async function hero(){
+              const response = await fetch(`http://localhost:8080/heroes`);//fetches from postman
+              const text=await response.text();
+              document.getElementById("res").innerText=text;
+          }
+        </script>
+    </body>
+</head>
+</html>

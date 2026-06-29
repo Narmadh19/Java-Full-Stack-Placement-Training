@@ -1,0 +1,34 @@
+// Prototype interface
+interface Prototype {
+    Prototype clone();
+}
+
+// Document class implementing Prototype
+class Document implements Prototype {
+    String content;
+    String author;
+
+    public Document(String content, String author) {
+        this.content = content;
+        this.author = author;
+    }
+
+    @Override
+    public Prototype clone() {
+        return new Document(content, author);
+    }
+
+    public void show() {
+        System.out.println("Document: " + content + " by " + author);
+    }
+}
+
+public class prototype {
+    public static void main(String[] args) {
+        Document doc1 = new Document("Design Patterns", "Sylvia");
+        Document doc2 = (Document) doc1.clone();
+
+        doc1.show(); // Document: Design Patterns by Sylvia
+        doc2.show(); // Document: Design Patterns by Sylvia
+    }
+}

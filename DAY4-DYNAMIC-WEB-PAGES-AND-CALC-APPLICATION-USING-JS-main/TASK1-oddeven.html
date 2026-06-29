@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ <input type="number" id="num1" placeholder="Enter a number">
+    <input type="number" id="num2" placeholder="Enter a number">
+    <button onclick="display()">Result</button>
+    <h1 id="res"></h1>
+    <script>
+    function display(){
+    let n1 = Number(document.getElementById("num1").value);
+    let n2 = Number(document.getElementById("num2").value);
+    let sum = Number(n1)+Number(n2);
+    // METHOD1: let sum2=0
+    //  let sum1=sum.toString();
+    //     for( let i=0;i<sum1.length;i++){
+    //      sum2+=Number(sum1.charAt(i));
+    //     }
+    //METHOD 2:
+    let digit=0;
+    while(sum!=0){
+     digit=digit+sum%10;
+    sum=Math.floor(sum/10);
+    }
+    if(Number(digit%2)==0){
+        document.getElementById("res").textContent="even";
+    }
+    else{
+        document.getElementById("res").textContent="odd";
+    }
+    
+    }
+
+    </script>
+</body>
+</html>

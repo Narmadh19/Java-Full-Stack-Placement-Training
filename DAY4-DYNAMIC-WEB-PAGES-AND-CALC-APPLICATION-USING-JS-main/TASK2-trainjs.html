@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="number" id="num1" placeholder="Enter seat no">
+     <input type="number" id="num2" placeholder="Enter class no">
+    <button onclick="display()">get seat</button>
+    <h1 id="res"></h1>
+    <h1 id="res1"></h1>
+    <script>
+     function display(){
+        let n1 = Number(document.getElementById("num1").value);
+        let n2 = Number(document.getElementById("num2").value);
+        //3 phase-AC
+        if(n2===3){
+            let n=n1%8;
+            if(n1<0 || n1>80){
+            
+            document.getElementById("res").textContent="Invalid seat"; 
+            alert("Invalid seat")
+
+        }
+        else if(n==1 || n==4){
+            document.getElementById("res").textContent="Seat No:Lower";    
+        }
+        else if(n==2 || n==5){
+            document.getElementById("res").textContent="Seat No:Middle";    
+        }
+        else if(n==3 || n==6){
+            document.getElementById("res").textContent="Seat No:Upper";    
+        }
+         else if(n==7){
+            document.getElementById("res").textContent="Seat No: sideLower";    
+        }
+        else{
+                 document.getElementById("res").textContent="Seat No: sideupper"; 
+        }
+    }
+    //2 PHASE-AC
+    if(n2===2){
+        let n=n1%6;
+         if(n1<0||n1>60){
+                document.getElementById("res1").textContent="Invalid seat"; 
+                alert("Invalid seat")
+
+            }
+        else if(n==1 || n==3){
+            document.getElementById("res1").textContent="Seat No:Lower";    
+        }
+        else if(n==2 || n==4){
+            document.getElementById("res1").textContent="Seat No:Upper";    
+        }
+        else if(n==5 ){
+            document.getElementById("res1").textContent="Seat No:Side lower";    
+        }
+        else {
+             document.getElementById("res1").textContent="Seat No: sideupper"; 
+        }
+    }
+     }
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!--CONCEPT OF PROMISE-->
+<!--fetch() is a built-in JavaScript function used to get data from a server (API).-->
+<!--It returns a Promise.-->
+<!--A Promise is an object that represents the result of an asynchronous operation.-->
+<!--It has three states:-->
+
+<!--Pending – waiting-->
+<!--Resolved (Fulfilled) – success-->
+<!--Rejected – failed-->
+<!--if promise->success ->handling promise using .then(result=>console.log("result")->see output in console-->
+<!--if promise->failure ->handling promise using .catch(error=>console.log("error")->see output in console-->
+
+<html>
+<body>
+<script>
+    //new helps to create obj with two status resolve,reject
+    //***PROMISE***
+    let mypromise = new Promise((resolve,reject) => {
+        let success = True; //if you set this as false,then else bock will execute
+        if (success == True) {
+            resolve("Send my ticket");
+        } else {
+            reject("Send my money back,I book flight ticket");
+        }//***PROMISE***
+//HANDLING PROMISE
+        mypromise
+            .then(result =>{
+                console.log("result"); //runs if resolved
+            })
+            .catch(error => {
+                    console.log("error");  //runs if rejected
+            })
+        }
+    );
+
+</script>
+</body>
+</html>

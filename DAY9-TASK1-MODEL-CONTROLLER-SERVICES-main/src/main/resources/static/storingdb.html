@@ -1,0 +1,46 @@
+<html>
+<body>
+<!-- because we need to put all input in one form so that we can access in script by only one id-->
+<form id="heroForm">
+    Name:<input id="name">
+    Power:<input id="power">
+    <button type="submit">Add</button>
+</form>
+<h2>Heroes</h2>
+<!--//same for ul-->
+<!--JSO-JSON&ndash;&gt;JSON.stringify()-->
+<!--JSON-JSO&ndash;&gt;JSON.parse(),res.json()(response from json ->jso)-->
+<ul id="heroList"></ul>
+<script>
+    const form =document.getElementById("heroForm");
+    const list =document.getElementById("heroList");
+    //load heroes on page open
+    fetch("/heroes")//since fetching from api results in json
+    .then(res => res.json())//converts json-jso,it parse the o/p in readable form
+    .then(data=>data.forEach(h=>addHero(h)));//works like for each loop,add each hero to list
+    ///when page is submitted
+    //PURPOSE OF EVENTLISTENER->USED TO LISTEN EVENT AND RUN WHEN EVENT HAPPENS
+    form.addEventListener("submit",e => {
+        e.preventDefault(); //It's optional-stops the page from refreshing
+        const hero = {
+            name: document.getElementById("name").value,
+            power: document.getElementById("power").value
+        };
+        fetch("/heroes", {//fetch is basically postman inside your web page
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(hero)
+        })
+            .then(res => res.json())
+            .then(h => addHero(h));//calls addhero() and passess the returned hero obj to it
+        form.reset();//clears all input in this form
+    });
+    //NOTE: fetch->Promise(JS OBJ),first .then-res,still raw.res.json()->parses raw json str->js obj,next .then -> you finally use parsed data
+  function addHero(hero){//func that displays hero on page
+      const li = document.createElement("li");
+      li.textContent=hero.name +"-"+hero.power; //eg rosa-fragrance
+      list.appendChild(li); //adds the list to ul or ol,each added element is considered as list instead of entire added element is list
+  }
+</script>
+</body>
+</html>

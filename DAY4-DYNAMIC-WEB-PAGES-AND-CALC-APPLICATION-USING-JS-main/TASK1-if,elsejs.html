@@ -1,0 +1,67 @@
+<!--METHOD1:IF ELSE
+NOTE:purpose of console.log:
+for students-it is use to print ,but for developers-it is used to see bugs,technically said to "log into the console"-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <button onclick="handleclick()">Clickme</button> 
+   <script>
+    function handleclick(){
+        let x=200;
+        if(x===200){
+            //equivalent operator in js (===)
+            console.log("Its 200");
+        }
+        else{
+            console.log("Its not 200");
+        }
+    }
+   </script>
+<p><i>hi</i><em>hello</em></p>
+</body>
+</html>
+<!--METHOD2:IF ELSE IF-->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <button onclick="handleclick()">Clickme</button> 
+   <h1 id = "res" style="color:blue;"></h1>
+   <script>
+    
+    function handleclick(){
+        let x=200;
+        if(x>=10 && x<=50){
+            //equivalent operator in js (===)
+            console.log("Its between 10 and 50");
+            document.getElementById("res").textContent="its between 10 and 50";
+        }
+        else if(x>50 && x<=100){
+            console.log("Its between 50 and 100");
+            document.getElementById("res").textContent="its between 50 and 100";
+
+        }
+        else if(x>100){
+            console.log("Its greater than 100");
+            document.getElementById("res").textContent="Its greater than 100";
+
+        }
+        
+        else{
+            console.log("Its less than 10");
+            document.getElementById("res").textContent="Its less than 10";
+
+        }
+    }
+   </script>
+</body>
+</html> -->
